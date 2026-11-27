@@ -36,4 +36,10 @@ class QuizAdapter(
         return quizList.size
     }
 
+    fun updateData(newList: ArrayList<Quiz>) {
+        quizList.clear()
+        quizList.addAll(newList)
+        notifyDataSetChanged()
+    }
+
 }

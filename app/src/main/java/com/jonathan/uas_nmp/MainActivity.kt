@@ -1,6 +1,8 @@
 package com.jonathan.uas_nmp
 
 import android.os.Bundle
+import android.widget.ArrayAdapter
+import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -10,6 +12,8 @@ import com.jonathan.uas_nmp.databinding.ActivityMainBinding
 
 class MainActivity : AppCompatActivity() {
     private lateinit var binding: ActivityMainBinding
+    private lateinit var allQuizzes: ArrayList<Quiz>
+    private lateinit var adapter: QuizAdapter
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityMainBinding.inflate(layoutInflater)
@@ -17,9 +21,9 @@ class MainActivity : AppCompatActivity() {
 
 
         val playerName = intent.getStringExtra(LoginActivity.PLAYER_NAME)
-        binding.txtPlayerName.text = playerName
+        binding.txtPlayerName.text = "Selamat datang, " + playerName
 
-        var quizzes: ArrayList<Quiz> = arrayListOf(
+        allQuizzes = arrayListOf(
             Quiz(
                 1,
                 "Naruto",
@@ -95,8 +99,49 @@ class MainActivity : AppCompatActivity() {
                 )
             )
         )
+        adapter = QuizAdapter(ArrayList(allQuizzes))
+
+
         binding.recHome.layoutManager = LinearLayoutManager(this)
         binding.recHome.setHasFixedSize(true)
-        binding.recHome.adapter = QuizAdapter(quizzes)
+        binding.recHome.adapter = adapter
+
+        //isi spinner
+        val difficulties = arrayOf("All", "Easy", "Medium", "Hard")
+        val spinAdapter = ArrayAdapter(this, android.R.layout.simple_spinner_item, difficulties)
+        spinAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+        binding.spinnerDifficulty.adapter = spinAdapter
+
+        binding.btnSearch.setOnClickListener {
+            filterQuiz()
+        }
+    }
+    private fun filterQuiz() {
+        val selectedAnimes = arrayListOf<String>()
+        if (binding.checkBoxNaruto.isChecked){
+            selectedAnimes.add("Naruto")
+        }
+        if (binding.checkBoxOnePiece.isChecked){
+            selectedAnimes.add("One Piece")
+        }
+        if (binding.checkBoxKimetsu.isChecked){
+            selectedAnimes.add("Demon Slayer")
+        }
+        val isAllAnime = selectedAnimes.isEmpty()
+        val selectedDifficulty = binding.spinnerDifficulty.selectedItem.toString()
+
+        // Filter list
+        val filteredList = allQuizzes.filter { quiz ->
+            val matchAnime = isAllAnime || selectedAnimes.contains(quiz.namaAnime)
+            val matchDifficulty = (selectedDifficulty == "All") || (quiz.difficulty == selectedDifficulty)
+            matchAnime && matchDifficulty
+        }
+
+        if (filteredList.isEmpty()) {
+            Toast.makeText(this, "Quiz tidak ditemukan", Toast.LENGTH_SHORT).show()
+        }
+
+        // Perbarui tampilan RecyclerView
+        adapter.updateData(ArrayList(filteredList))
     }
 }
