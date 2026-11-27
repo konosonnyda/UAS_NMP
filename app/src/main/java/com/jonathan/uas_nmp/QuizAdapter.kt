@@ -26,6 +26,10 @@ class QuizAdapter(
 
     override fun onBindViewHolder(holder: QuizAdapter.QuizViewHolder, position: Int) {
         val quiz = quizList[position]
+
+        holder.binding.txtQuestionTitle.text = quiz.namaAnime
+        holder.binding.txtDifficulty.text = quiz.difficulty
+        holder.binding.imgQuestion.setImageResource(quiz.gambarSoal)
     }
 
     override fun getItemCount(): Int {
