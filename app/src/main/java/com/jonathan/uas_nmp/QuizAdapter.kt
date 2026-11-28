@@ -5,6 +5,7 @@ import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.jonathan.uas_nmp.databinding.ActivityMainBinding
 import com.jonathan.uas_nmp.databinding.QuizCardBinding
+import com.squareup.picasso.Picasso
 
 class QuizAdapter(
     val quizList: ArrayList<Quiz>
@@ -27,9 +28,14 @@ class QuizAdapter(
     override fun onBindViewHolder(holder: QuizAdapter.QuizViewHolder, position: Int) {
         val quiz = quizList[position]
 
-        holder.binding.txtQuestionTitle.text = quiz.namaAnime
+        val url = quizList[position].image
+        val builder = Picasso.Builder(holder.itemView.context)
+        builder.listener { picasso, uri, exception -> exception.printStackTrace() }
+        Picasso.get().load(url).into(holder.binding.imgQuestion)
+
+        holder.binding.txtQuestionTitle.text = quiz.title
         holder.binding.txtDifficulty.text = quiz.difficulty
-        holder.binding.imgQuestion.setImageResource(quiz.gambarSoal)
+//        holder.binding.imgQuestion.setImageResource(quiz.gambarSoal)
     }
 
     override fun getItemCount(): Int {

@@ -7,15 +7,14 @@ import kotlinx.parcelize.Parcelize
 @Parcelize
 data class Quiz(
     val id: Int,
-    var namaAnime: String,
+    val title: String,
+    val category: String,
     var difficulty: String,
-    var soal: String,
-    var gambarSoal: Int,
-    var jawaban: String,
-    var pilihanJawaban: ArrayList<String>
+    var image: String,
+
 ) : Parcelable {
 
-    override fun toString() = soal
+//    override fun toString() = soal
 
     override fun describeContents(): Int {
         return 0
@@ -25,4 +24,6 @@ data class Quiz(
     {
         // Implementasi Parcelable ditangani oleh @Parcelize
     }
+
+
 }
