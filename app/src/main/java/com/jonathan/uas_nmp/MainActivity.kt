@@ -15,6 +15,7 @@
     import com.android.volley.toolbox.Volley
     import com.google.gson.Gson
     import com.google.gson.reflect.TypeToken
+    import com.jonathan.uas_nmp.QuizActivity.Companion.API_URL
     import com.jonathan.uas_nmp.databinding.ActivityMainBinding
     import org.json.JSONObject
 
@@ -52,7 +53,7 @@
         override fun onResume() {
             super.onResume()
             val q = Volley.newRequestQueue(this)
-            val url = "https://manliness-carmaker-portside.ngrok-free.dev/priasolo/get_quiz.php"
+            val url = API_URL + "get_quiz.php"
             var stringRequest = StringRequest(
                 Request.Method.POST, url,
                 {

@@ -20,6 +20,7 @@ class QuizActivity : AppCompatActivity() {
 
     companion object {
         val QUIZ_ID = "quiz_id"
+        val API_URL = "https://manliness-carmaker-portside.ngrok-free.dev/priasolo/"
     }
     private var questionList = ArrayList<Question>()
 
@@ -71,7 +72,7 @@ class QuizActivity : AppCompatActivity() {
         super.onResume()
 
         val q = Volley.newRequestQueue(this)
-        val url = "https://manliness-carmaker-portside.ngrok-free.dev/priasolo/get_questions.php"
+        val url = API_URL + "get_questions.php"
 
         val quizId = intent.getIntExtra(QUIZ_ID, -1)
 
