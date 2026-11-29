@@ -8,7 +8,7 @@ import kotlinx.parcelize.Parcelize
 data class Question(
     val soal_id: Int,
     val soal: String,
-    val url_gambar: String?,
+    val image: String,
     val pilihan: ArrayList<Answer>
 ) : Parcelable {
     override fun describeContents(): Int {

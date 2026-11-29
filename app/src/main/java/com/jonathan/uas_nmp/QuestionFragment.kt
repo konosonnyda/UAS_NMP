@@ -7,6 +7,7 @@ import android.view.ViewGroup
 import androidx.core.os.BundleCompat
 import androidx.fragment.app.Fragment
 import com.jonathan.uas_nmp.databinding.FragmentQuestionBinding
+import com.squareup.picasso.Picasso
 
 class QuestionFragment : Fragment() {
 
@@ -60,6 +61,11 @@ class QuestionFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
 
         question?.let { q ->
+
+            val url = q.image
+            val builder = Picasso.Builder(view.context)
+            builder.listener { picasso, uri, exception -> exception.printStackTrace() }
+            Picasso.get().load(url).into(binding.imageView)
 
             binding.txtNomorSoal.text = "Soal $nomorSoal"
             binding.txtIsiSoal.text = q.soal

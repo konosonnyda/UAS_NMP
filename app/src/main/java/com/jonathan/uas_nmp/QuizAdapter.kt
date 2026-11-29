@@ -4,6 +4,7 @@ import android.content.Intent
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
+import com.jonathan.uas_nmp.QuizActivity.Companion.QUIZ_ID
 import com.jonathan.uas_nmp.databinding.ActivityMainBinding
 import com.jonathan.uas_nmp.databinding.QuizCardBinding
 import com.squareup.picasso.Picasso
@@ -39,7 +40,7 @@ class QuizAdapter(
 //        holder.binding.imgQuestion.setImageResource(quiz.gambarSoal)
         holder.binding.btnPlay.setOnClickListener {
             val intent = Intent(holder.itemView.context, QuizActivity::class.java)
-            intent.putExtra("QUIZ_ID", quiz.id)
+            intent.putExtra(QUIZ_ID, quiz.id)
             holder.itemView.context.startActivity(intent)
         }
     }
