@@ -1,5 +1,6 @@
 package com.jonathan.uas_nmp
 
+import android.content.Intent
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
@@ -36,6 +37,11 @@ class QuizAdapter(
         holder.binding.txtQuestionTitle.text = quiz.title
         holder.binding.txtDifficulty.text = quiz.difficulty
 //        holder.binding.imgQuestion.setImageResource(quiz.gambarSoal)
+        holder.binding.btnPlay.setOnClickListener {
+            val intent = Intent(holder.itemView.context, QuizActivity::class.java)
+            intent.putExtra("QUIZ_ID", quiz.id)
+            holder.itemView.context.startActivity(intent)
+        }
     }
 
     override fun getItemCount(): Int {

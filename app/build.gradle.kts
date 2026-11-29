@@ -41,6 +41,7 @@ dependencies {
     implementation(libs.androidx.constraintlayout)
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.recyclerview)
+    implementation(libs.androidx.viewpager2)
     implementation(libs.material)
     implementation("org.jetbrains.kotlin:kotlin-parcelize-runtime:2.1.0")
     testImplementation(libs.junit)
@@ -49,4 +50,5 @@ dependencies {
     implementation("com.android.volley:volley:1.2.1")
     implementation("com.google.code.gson:gson:2.13.2")
     implementation("com.squareup.picasso:picasso:2.71828")
+    implementation("androidx.viewpager2:viewpager2:1.1.0")
 }
