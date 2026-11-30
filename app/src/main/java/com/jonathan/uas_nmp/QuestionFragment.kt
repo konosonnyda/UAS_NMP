@@ -13,13 +13,14 @@ class QuestionFragment : Fragment() {
 
     private var _binding: FragmentQuestionBinding? = null
     private val binding get() = _binding!!
-
     private var question: Question? = null
     private var nomorSoal: Int = 1
 
     companion object {
         private const val ARG_QUESTION = "question"
         private const val ARG_NUMBER = "number"
+
+        val userAnswers = HashMap<Int, Int>()
 
         fun newInstance(question: Question, nomorSoal: Int) =
             QuestionFragment().apply {
@@ -78,6 +79,20 @@ class QuestionFragment : Fragment() {
             binding.rdoPilihanB.text = pilihan[1].pilihan
             binding.rdoPilihanC.text = pilihan[2].pilihan
             binding.rdoPilihanD.text = pilihan[3].pilihan
+
+            binding.rdoPilihanJawaban.setOnCheckedChangeListener { _, checkedId ->
+                val indexDipilih = when (checkedId) {
+                    R.id.rdoPilihanA -> 0
+                    R.id.rdoPilihanB -> 1
+                    R.id.rdoPilihanC -> 2
+                    R.id.rdoPilihanD -> 3
+                    else -> -1
+                }
+                if (indexDipilih != -1) {
+                    userAnswers[nomorSoal] = pilihan[indexDipilih].is_benar
+                }
+
+            }
         }
     }
 

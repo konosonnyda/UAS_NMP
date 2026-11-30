@@ -1,5 +1,6 @@
 package com.jonathan.uas_nmp
 
+import android.content.Intent
 import androidx.activity.enableEdgeToEdge
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
@@ -29,41 +30,12 @@ class QuizActivity : AppCompatActivity() {
 
         binding = ActivityQuizBinding.inflate(layoutInflater)
         setContentView(binding.root)
-//        questionList = arrayListOf(
-//            Question(
-//                1,
-//                "Siapa nama ninja dari desa Konoha yang menjadi Hokage ke-7?",
-//                null,
-//                arrayListOf(
-//                    Answer(1, "Naruto Uzumaki", 1),
-//                    Answer(2, "Sasuke Uchiha", 0),
-//                    Answer(3, "Sakura Haruno", 0),
-//                    Answer(4, "Kakashi Hatake", 0)
-//                )
-//            ),
-//            Question(
-//                2,
-//                "Siapa nama guru dari Tim 7?",
-//                null,
-//                arrayListOf(
-//                    Answer(5, "Iruka", 0),
-//                    Answer(6, "Kakashi", 1),
-//                    Answer(7, "Jiraiya", 0),
-//                    Answer(8, "Might Guy", 0)
-//                )
-//            ),
-//            Question(
-//                3,
-//                "Siapa nama kapten kelompok Topi Jerami?",
-//                null,
-//                arrayListOf(
-//                    Answer(9, "Roronoa Zoro", 0),
-//                    Answer(10, "Sanji", 0),
-//                    Answer(11, "Monkey D. Luffy", 1),
-//                    Answer(12, "Usopp", 0)
-//                )
-//            )
-//        )
+
+        QuestionFragment.userAnswers.clear()
+        binding.btnSubmit.setOnClickListener {
+            selesaikanKuis()
+        }
+
 
         tampilkanSoal()
     }
@@ -109,5 +81,15 @@ class QuizActivity : AppCompatActivity() {
         )
 
         binding.txtQuizTitle.text = intent.getStringExtra("quiz_title") ?: "Quiz"
+    }
+    private fun selesaikanKuis() {
+        val jumlahBenar = QuestionFragment.userAnswers.values.count { it == 1 }
+        val skorAkhir = jumlahBenar * 25
+        QuestionFragment.userAnswers.clear()
+
+        val intent = Intent(this, ResultActivity::class.java)
+        intent.putExtra("SKOR_AKHIR", skorAkhir)
+        startActivity(intent)
+        finish()
     }
 }
