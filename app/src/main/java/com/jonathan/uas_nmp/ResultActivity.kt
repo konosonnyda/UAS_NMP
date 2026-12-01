@@ -2,10 +2,13 @@ package com.jonathan.uas_nmp
 
 import android.content.Intent
 import android.os.Bundle
+import android.util.Log
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import com.jonathan.uas_nmp.QuizActivity.Companion.QUIZ_ID
+import com.jonathan.uas_nmp.QuizActivity.Companion.SKOR_AKHIR
 import com.jonathan.uas_nmp.databinding.ActivityResultBinding
 
 class ResultActivity : AppCompatActivity() {
@@ -16,15 +19,16 @@ class ResultActivity : AppCompatActivity() {
         binding = ActivityResultBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        val score = intent.getIntExtra("SKOR_AKHIR", 0)
-        val quizId = intent.getIntExtra("QUIZ_ID", 0)
+        val score = intent.getIntExtra(SKOR_AKHIR, 0)
+        val quizId = intent.getIntExtra(QUIZ_ID, 0)
+        Log.d("Quiz ID", quizId.toString())
         val quizTitle = intent.getStringExtra("QUIZ_TITLE") ?: "Anime Quiz"
 
-        binding.txtYourScore.text = score.toString()
+        binding.txtYourScore.text = score.toString() + "/100"
         binding.btnReplay.setOnClickListener {
             val intent = Intent(this, QuizActivity::class.java)
-            intent.putExtra("QUIZ_ID", quizId)
-            intent.putExtra("QUIZ_TITLE", quizTitle)
+            intent.putExtra(QUIZ_ID, quizId)
+//            intent.putExtra("QUIZ_TITLE", quizTitle)
             startActivity(intent)
             finish()
         }
@@ -35,7 +39,7 @@ class ResultActivity : AppCompatActivity() {
             finish()
         }
         binding.btnShare.setOnClickListener {
-            val pesanShare = "Aku baru saja menyelesaikan $quizTitle dan mendapat skor $score!"
+            val pesanShare = "Aku baru saja menyelesaikan $quizTitle dan mendapat skor $score/100!"
             val sendIntent = Intent().apply {
                 action = Intent.ACTION_SEND
                 putExtra(Intent.EXTRA_TEXT, pesanShare)

@@ -91,7 +91,6 @@ class QuestionFragment : Fragment() {
                 if (indexDipilih != -1) {
                     userAnswers[nomorSoal] = pilihan[indexDipilih].is_benar
                 }
-
             }
         }
     }

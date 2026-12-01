@@ -6,7 +6,9 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import android.os.Bundle
 import android.util.Log
+import android.view.View
 import androidx.appcompat.app.AppCompatActivity
+import androidx.viewpager2.widget.ViewPager2
 import com.android.volley.Request
 import com.android.volley.Response
 import com.android.volley.toolbox.StringRequest
@@ -22,6 +24,7 @@ class QuizActivity : AppCompatActivity() {
     companion object {
         val QUIZ_ID = "quiz_id"
         val API_URL = "https://manliness-carmaker-portside.ngrok-free.dev/priasolo/"
+        val SKOR_AKHIR = "skor_akhir"
     }
     private var questionList = ArrayList<Question>()
 
@@ -32,10 +35,21 @@ class QuizActivity : AppCompatActivity() {
         setContentView(binding.root)
 
         QuestionFragment.userAnswers.clear()
+
+        binding.btnSubmit.visibility = View.INVISIBLE
+
         binding.btnSubmit.setOnClickListener {
             selesaikanKuis()
         }
 
+        binding.viewPagerQuestion.registerOnPageChangeCallback(
+            object : ViewPager2.OnPageChangeCallback() {
+                override fun onPageSelected(position: Int) {
+                    super.onPageSelected(position)
+                    UpdateSubmitButtonVisibility(position)
+                }
+            }
+        )
 
         tampilkanSoal()
     }
@@ -84,12 +98,26 @@ class QuizActivity : AppCompatActivity() {
     }
     private fun selesaikanKuis() {
         val jumlahBenar = QuestionFragment.userAnswers.values.count { it == 1 }
-        val skorAkhir = jumlahBenar * 25
+        val scoreMultiplier = 100 / questionList.count()
+        val skorAkhir = jumlahBenar * scoreMultiplier
+
         QuestionFragment.userAnswers.clear()
 
+        val quizId = intent.getIntExtra(QUIZ_ID, 0)
         val intent = Intent(this, ResultActivity::class.java)
-        intent.putExtra("SKOR_AKHIR", skorAkhir)
+        intent.putExtra(SKOR_AKHIR, skorAkhir)
+        intent.putExtra(QUIZ_ID, quizId)
         startActivity(intent)
         finish()
+    }
+
+    private fun UpdateSubmitButtonVisibility(position: Int) {
+        if(questionList.count() > 0) {
+            if (position == questionList.count() - 1) {
+                binding.btnSubmit.visibility = View.VISIBLE
+            } else {
+                binding.btnSubmit.visibility = View.INVISIBLE
+            }
+        }
     }
 }
