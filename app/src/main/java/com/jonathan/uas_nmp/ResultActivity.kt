@@ -28,13 +28,12 @@ class ResultActivity : AppCompatActivity() {
         binding.btnReplay.setOnClickListener {
             val intent = Intent(this, QuizActivity::class.java)
             intent.putExtra(QUIZ_ID, quizId)
-//            intent.putExtra("QUIZ_TITLE", quizTitle)
             startActivity(intent)
             finish()
         }
         binding.btnHome.setOnClickListener {
             val intent = Intent(this, MainActivity::class.java)
-            intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_NEW_TASK
+            intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TASK
             startActivity(intent)
             finish()
         }
