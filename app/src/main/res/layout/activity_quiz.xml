@@ -5,7 +5,6 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/app_surface"
     tools:context=".QuizActivity">
 
     <LinearLayout
@@ -18,11 +17,11 @@
             android:id="@+id/txtQuizTitle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:gravity="center"
             android:text="Quiz Naruto Easy"
-            android:textSize="22sp"
             android:textColor="@color/blue_primary"
-            android:textStyle="bold"
-            android:gravity="center" />
+            android:textSize="22sp"
+            android:textStyle="bold" />
 
         <androidx.viewpager2.widget.ViewPager2
             android:id="@+id/viewPagerQuestion"

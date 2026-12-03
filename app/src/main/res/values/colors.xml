@@ -4,6 +4,8 @@
     <color name="green_secondary">#A8D94A</color>
     <color name="app_surface">#F2F8F8</color>
     <color name="text_primary">#18383B</color>
+    <color name="text_primary_dark">#FFFFFF</color>
     <color name="white">#FFFFFF</color>
     <color name="black">#000000</color>
+    <color name="green">#008000</color>
 </resources>
