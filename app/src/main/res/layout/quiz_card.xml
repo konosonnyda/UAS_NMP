@@ -41,11 +41,36 @@
                 android:textSize="16sp" />
 
             <TextView
-                android:id="@+id/txtDifficulty"
+                android:id="@+id/txtEasy"
+                style="@android:style/Widget.TextView.PopupMenu"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:textColor="@color/text_primary"
-                android:text="Difficulty"
+                android:background="@android:drawable/editbox_background_normal"
+                android:backgroundTint="@android:color/holo_green_light"
+                android:text="Easy"
+                android:textColor="@color/black"
+                android:textSize="16sp" />
+
+            <TextView
+                android:id="@+id/txtMedium"
+                style="@android:style/Widget.TextView.PopupMenu"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@android:drawable/editbox_background_normal"
+                android:backgroundTint="@android:color/holo_orange_light"
+                android:text="Medium"
+                android:textColor="@color/black"
+                android:textSize="16sp" />
+
+            <TextView
+                android:id="@+id/txtHard"
+                style="@android:style/Widget.TextView.PopupMenu"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@android:drawable/editbox_background_normal"
+                android:backgroundTint="@android:color/holo_red_light"
+                android:text="Hard"
+                android:textColor="@color/black"
                 android:textSize="16sp" />
 
             <Button

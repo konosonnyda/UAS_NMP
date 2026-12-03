@@ -2,6 +2,7 @@ package com.jonathan.uas_nmp
 
 import android.content.Intent
 import android.view.LayoutInflater
+import android.view.View
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.jonathan.uas_nmp.QuizActivity.Companion.QUIZ_ID
@@ -36,7 +37,17 @@ class QuizAdapter(
         Picasso.get().load(url).into(holder.binding.imgQuestion)
 
         holder.binding.txtQuestionTitle.text = quiz.title
-        holder.binding.txtDifficulty.text = quiz.difficulty
+//        holder.binding.txtDifficulty.text = quiz.difficulty
+        holder.binding.txtEasy.visibility = View.GONE
+        holder.binding.txtMedium.visibility = View.GONE
+        holder.binding.txtHard.visibility = View.GONE
+        if(quiz.difficulty == "Easy") {
+            holder.binding.txtEasy.visibility = View.VISIBLE
+        } else if(quiz.difficulty == "Medium") {
+            holder.binding.txtMedium.visibility = View.VISIBLE
+        } else {
+            holder.binding.txtHard.visibility = View.VISIBLE
+        }
 //        holder.binding.imgQuestion.setImageResource(quiz.gambarSoal)
         holder.binding.btnPlay.setOnClickListener {
             val intent = Intent(holder.itemView.context, QuizActivity::class.java)
